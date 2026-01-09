@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>请我喝新年第一杯奶茶吧～</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffe6ea;
+            font-family: "微软雅黑", "Helvetica Neue", sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .title {
+            font-size: 28px;
+            color: #d63031;
+            text-align: center;
+            margin-bottom: 50px;
+            line-height: 1.5;
+        }
+
+        .btn-box {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .agree-btn {
+            width: 180px;
+            height: 70px;
+            background-color: #ff4757;
+            color: #fff;
+            border: none;
+            border-radius: 35px;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .agree-btn:hover {
+            background-color: #ff3848;
+            transform: scale(1.05);
+        }
+
+        .refuse-btn {
+            width: 180px;
+            height: 70px;
+            background-color: #b2bec3;
+            color: #fff;
+            border: none;
+            border-radius: 35px;
+            font-size: 24px;
+            cursor: move; /* 提示按钮会移动 */
+            position: absolute;
+            transition: all 0.2s ease; /* 平滑躲避动画 */
+            box-shadow: 0 4px 12px rgba(178, 190, 195, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <h1 class="title">可以请我喝<br>新年第一杯奶茶吗？</h1>
+
+    <div class="btn-box">
+        <button class="agree-btn" onclick="agreeDrink()">好呀～</button>
+        <button class="refuse-btn" id="refuseBtn">不要吧</button>
+    </div>
+
+    <script>
+        // 同意按钮的逻辑
+        function agreeDrink() {
+            alert('太好啦！谢谢老板～ 🧋');
+            // 可选：跳转到奶茶链接（如需替换，把下面的链接改成你想要的）
+            // window.location.href = "https://www.maicai.com";
+        }
+
+        // 拒绝按钮自动躲避的核心逻辑
+        const refuseBtn = document.getElementById('refuseBtn');
+        const btnBox = document.querySelector('.btn-box');
+
+        // 监听鼠标移动，让拒绝按钮躲避鼠标
+        refuseBtn.addEventListener('mousemove', function(e) {
+            // 获取页面可视区域的宽高
+            const windowWidth = window.innerWidth;
+            const windowHeight = window.innerHeight;
+            // 获取按钮自身的宽高
+            const btnWidth = refuseBtn.offsetWidth;
+            const btnHeight = refuseBtn.offsetHeight;
+
+            // 生成随机的新位置（避免超出页面可视区域）
+            let newX = Math.random() * (windowWidth - btnWidth);
+            let newY = Math.random() * (windowHeight - btnHeight);
+
+            // 给按钮设置新位置（绝对定位）
+            refuseBtn.style.left = newX + 'px';
+            refuseBtn.style.top = newY + 'px';
+        });
+
+        // 即使点击到拒绝按钮，也强制引导同意
+        refuseBtn.addEventListener('click', function() {
+            if (confirm('你确定吗？再考虑一下呗～')) {
+                alert('呜呜呜，那下次一定要请我喝！');
+            } else {
+                agreeDrink();
+            }
+        });
+    </script>
+</body>
+</html>
